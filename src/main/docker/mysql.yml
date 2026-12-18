@@ -1,0 +1,20 @@
+name: dyma-tennis
+
+services:
+  dyma-mysql:
+    image: mysql:9.4
+    container_name: dyma-mysql
+    environment:
+      - MYSQL_DATABASE=tennis
+      - MYSQL_USER=mysql
+      - MYSQL_PASSWORD=mysql
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ALLOW_EMPTY_PASSWORD=false
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  mysql-data:
